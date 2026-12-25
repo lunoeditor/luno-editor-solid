@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+    defaults:
+      run:
+        working-directory: luno-editor-solid
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: luno-editor-solid
+      - uses: actions/checkout@v7
+        with:
+          repository: lunoeditor/luno-editor
+          path: luno-editor
+      - uses: actions/checkout@v7
+        with:
+          repository: lunoeditor/luno-editor-theme
+          path: luno-editor-theme
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Build luno-editor
+        working-directory: luno-editor
+        run: npm ci && npm run build
+      - name: Build luno-editor-theme
+        working-directory: luno-editor-theme
+        run: npm ci && npm run build
+      # `npm install`, not `ci`: the lockfile must follow changes in the linked repositories.
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test

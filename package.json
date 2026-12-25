@@ -1,0 +1,56 @@
+{
+  "name": "luno-editor-solid",
+  "version": "0.1.0",
+  "description": "Solid 2 bindings for luno-editor",
+  "keywords": [
+    "solid",
+    "solidjs",
+    "luno-editor",
+    "editor",
+    "rich-text",
+    "wysiwyg"
+  ],
+  "homepage": "https://github.com/lunoeditor/luno-editor-solid#readme",
+  "bugs": "https://github.com/lunoeditor/luno-editor-solid/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lunoeditor/luno-editor-solid.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "solid": "./src/index.tsx",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --mode lib && tsc -p tsconfig.build.json && vite build --mode demo",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
+    "luno-editor": "^0.1.0",
+    "solid-js": "^2.0.0"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.6",
+    "jsdom": "^31.3.0",
+    "luno-editor": "file:../luno-editor",
+    "luno-editor-theme": "file:../luno-editor-theme",
+    "solid-js": "^2.0.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

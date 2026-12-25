@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Luno Editor">
+  <defs>
+    <linearGradient id="b-stroke" gradientUnits="userSpaceOnUse" x1="40" y1="28" x2="100" y2="104">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="62" fill="#0f172a"/>
+  <path d="M42 30v44c0 15 11 25 27 25 14 0 25-7 31-19" fill="none" stroke="url(#b-stroke)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="83" cy="43" r="13" fill="#fde68a"/>
+</svg>

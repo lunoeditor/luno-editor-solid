@@ -1,0 +1,15 @@
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.page { min-height: 100vh; box-sizing: border-box; padding: 24px max(16px, calc((100% - 900px) / 2)) 64px; background: #f4f4f8; color: #1f2430; }
+.page.dark { background: #0b0d12; color: #e5e7eb; }
+header h1 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 24px; }
+header p { margin: 4px 0 16px; opacity: 0.7; }
+.themes { display: flex; flex-wrap: wrap; gap: 6px; }
+.themes button, .tabs button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid rgb(128 128 140 / 0.35); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.themes button[aria-pressed='true'], .tabs button[aria-pressed='true'] { border-color: currentColor; font-weight: 600; }
+.dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(128 128 140 / 0.5); }
+.options { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 14px 0 64px; font-size: 13px; }
+.options label { display: inline-flex; align-items: center; gap: 6px; }
+.options .status { margin-left: auto; opacity: 0.7; }
+.output { margin-top: 28px; }
+.tabs { display: flex; gap: 6px; }
+.output pre { max-height: 260px; overflow: auto; margin: 10px 0 0; padding: 12px; border-radius: 8px; background: rgb(128 128 140 / 0.14); font-size: 12px; white-space: pre-wrap; word-break: break-all; }
