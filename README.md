@@ -18,6 +18,10 @@
 
 ---
 
+<p align="center">
+  <img src="assets/screenshots/demo.png" width="860" alt="The Solid demo with a theme picker above the editor">
+</p>
+
 ## Install
 
 ```bash
@@ -120,7 +124,9 @@ cd luno-editor-solid && npm install && npm run dev
 
 Then open `http://localhost:5173` to try all ten themes, the three layouts and both languages.
 
-Publishing a GitHub release runs the `Publish to npm` workflow, which needs an `NPM_TOKEN` repository secret. Publish `luno-editor` first.
+![The demo with the Midnight theme](assets/screenshots/demo-dark.png)
+
+Releasing: bump `version` in `package.json`, then publish a GitHub release. The `Publish to npm` workflow uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so no token is stored. The first version has to be published by hand (`npm run build && npm publish --access public`). After that, add this repository and `publish.yml` as a trusted publisher in the package settings, and allow `npm publish`. Publish `luno-editor` first.
 
 ## Notes
 

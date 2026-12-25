@@ -10,7 +10,7 @@ type Language = 'vi' | 'en';
 export function App() {
   const [theme, setTheme] = createSignal<ThemeName>('aurora');
   const [type, setType] = createSignal<EditorType>('classic');
-  const [language, setLanguage] = createSignal<Language>('vi');
+  const [language, setLanguage] = createSignal<Language>('en');
   const [readOnly, setReadOnly] = createSignal(false);
   const [html, setHtml] = createSignal(sample);
   const [output, setOutput] = createSignal<'html' | 'markdown'>('html');
@@ -35,10 +35,10 @@ export function App() {
           <img src={logo} width="32" height="32" alt="" />
           Luno Editor
         </h1>
-        <p>Trình soạn thảo mã nguồn mở, 10 giao diện, hỗ trợ Solid.</p>
+        <p>An open-source rich text editor with ten themes and Solid bindings.</p>
       </header>
 
-      <div class="themes" role="group" aria-label="Giao diện">
+      <div class="themes" role="group" aria-label="Themes">
         <For each={themes}>
           {(item) => (
             <button
@@ -60,7 +60,7 @@ export function App() {
 
       <div class="options">
         <label>
-          Kiểu
+          Type
           <select value={type()} onChange={(e) => setType(e.currentTarget.value as EditorType)}>
             <option value="classic">Classic</option>
             <option value="inline">Inline</option>
@@ -68,19 +68,19 @@ export function App() {
           </select>
         </label>
         <label>
-          Ngôn ngữ
+          Language
           <select value={language()} onChange={(e) => setLanguage(e.currentTarget.value as Language)}>
-            <option value="vi">Tiếng Việt</option>
             <option value="en">English</option>
+            <option value="vi">Tiếng Việt</option>
           </select>
         </label>
         <label>
           <input type="checkbox" checked={readOnly()} onChange={(e) => setReadOnly(e.currentTarget.checked)} />
-          Chỉ đọc
+          Read-only
         </label>
         <span class="status">
-          {luno.isActive('bold') ? 'Đang in đậm · ' : ''}
-          {luno.stats().words} từ
+          {luno.isActive('bold') ? 'Bold · ' : ''}
+          {luno.stats().words} words
         </span>
       </div>
 
@@ -96,7 +96,7 @@ export function App() {
             value={html()}
             onChange={(next) => setHtml(next)}
             onReady={luno.attach}
-            placeholder="Viết gì đó…"
+            placeholder="Write something…"
             mention={{
               feed: (query) => people.filter((p) => p.label.toLocaleLowerCase().startsWith(query.toLocaleLowerCase())),
             }}

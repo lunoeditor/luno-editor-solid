@@ -1,12 +1,13 @@
 name: Publish to npm
 
+# npm trusted publishing (OIDC): no token is stored. Provenance is added automatically.
 on:
   release:
     types: [published]
 
 permissions:
   contents: read
-  id-token: write # for npm provenance
+  id-token: write # for trusted publishing
 
 jobs:
   publish:
@@ -30,6 +31,7 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false
       - name: Build luno-editor
         working-directory: luno-editor
         run: npm ci && npm run build
@@ -41,7 +43,4 @@ jobs:
       - run: npm run build
       - run: npm run typecheck
       - run: npm test
-      # Provenance requires a public repository.
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --access public
