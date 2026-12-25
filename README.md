@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/lunoeditor/luno-editor-solid/actions/workflows/ci.yml"><img src="https://github.com/lunoeditor/luno-editor-solid/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/luno-editor-solid"><img src="https://img.shields.io/npm/v/luno-editor-solid.svg" alt="npm version"></a>
   <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license">
   <img src="https://img.shields.io/badge/Solid-2.x-2c4f7c.svg" alt="Solid 2">
   <img src="https://img.shields.io/badge/TypeScript-ready-3178c6.svg" alt="TypeScript">
@@ -31,8 +32,6 @@ npm install luno-editor-solid luno-editor solid-js @solidjs/web
 Add `luno-editor-theme` for [ten ready-made themes](https://github.com/lunoeditor/luno-editor-theme).
 
 > Requires **Solid 2**. Solid 1.x is not supported.
->
-> **Not on npm yet.** Until the first release, use the source setup under [Development and demo](#development-and-demo).
 
 ## Quick start
 
@@ -126,7 +125,7 @@ Then open `http://localhost:5173` to try all ten themes, the three layouts and b
 
 ![The demo with the Midnight theme](assets/screenshots/demo-dark.png)
 
-Releasing: bump `version` in `package.json`, then publish a GitHub release. The `Publish to npm` workflow uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so no token is stored. The first version has to be published by hand (`npm run build && npm publish --access public`). After that, add this repository and `publish.yml` as a trusted publisher in the package settings, and allow `npm publish`. Publish `luno-editor` first.
+Releasing: bump `version` in `package.json`, then publish a GitHub release. The `Publish to npm` workflow uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so no token is stored. Add this repository and `publish.yml` as a trusted publisher in the package settings on npm, and allow `npm publish`. Publish `luno-editor` first.
 
 ## Notes
 
