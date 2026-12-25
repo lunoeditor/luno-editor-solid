@@ -1,6 +1,6 @@
 {
   "name": "luno-editor-solid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Solid 2 bindings for luno-editor",
   "keywords": [
     "solid",

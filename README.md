@@ -17,6 +17,13 @@
   <img src="https://img.shields.io/badge/TypeScript-ready-3178c6.svg" alt="TypeScript">
 </p>
 
+<p align="center">
+  <a href="https://lunoeditor.github.io/luno-editor/"><strong>Live demo</strong></a> ·
+  <a href="./CHANGELOG.md">Changelog</a> ·
+  <a href="./CONTRIBUTING.md">Contributing</a> ·
+  <a href="./SECURITY.md">Security</a>
+</p>
+
 ---
 
 <p align="center">
